@@ -50,7 +50,7 @@ npm run build
 npm run test:e2e
 ```
 
-Playwright defaults to installed Google Chrome. On a CI runner, install Chromium with `npx playwright install --with-deps chromium` and set `BRIEFREADY_BROWSER=chromium`. On PowerShell set it using `$env:BRIEFREADY_BROWSER='chromium'`. Browser tests serve the production build at port 4178. An optional `BRIEFREADY_BASE_URL` ending in a slash points tests at an existing deployment. Screenshots and scan reports are written under `docs/evidence/`.
+Playwright defaults to installed Google Chrome. The release workflow uses the preinstalled Chrome on the Ubuntu 24.04 runner. For a machine with Playwright-managed Chromium, run `npx playwright install chromium` and set `BRIEFREADY_BROWSER=chromium`. On PowerShell set it using `$env:BRIEFREADY_BROWSER='chromium'`. Browser tests serve the production build at port 4178. An optional `BRIEFREADY_BASE_URL` ending in a slash points tests at an existing deployment. Screenshots and scan reports are written under `docs/evidence/`.
 
 ## Implementation
 

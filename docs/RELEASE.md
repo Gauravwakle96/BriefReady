@@ -1,0 +1,82 @@
+# BriefReady · release and judging notes
+
+## Starting point and build record
+
+The checkout had no commits and no remote. The prior session created the project specification, a React/Vite scaffold and four initial domain files. Its typecheck failed on an ES2023 array method under the ES2022 target. There was no browser entry point, reviewed state, user interface or test suite. This implementation reused the original modules and repaired the compatibility and dependency issues. The local checkout keeps the earlier Reqwise directory name. BriefReady is the public product name in the latest build brief.
+
+The three descriptions below come from the supplied development plan. The organiser’s Round 2 receipt and edition-specific build window are outstanding. The repository records actual work and commit times. The organiser determines eligibility and round scores.
+
+## Architecture and technical decisions
+
+```mermaid
+flowchart LR
+  A[Request text] --> B[Browser worker]
+  B --> C[Clauses and exact source offsets]
+  C --> D[Decisions and scope rules]
+  D --> E[In-memory review]
+  F[Reviewer edits] --> E
+  G[Client reply] --> H[Preview and guarded patch]
+  H --> E
+  E --> I[Findings and highlighted source]
+  E --> J[Brief, checklist and questions]
+  E --> K[Change history and targeted Undo]
+  J --> L[Clipboard or selectable text]
+```
+
+Sources retain the original JavaScript string. Citations use half-open UTF-16 offsets and a source ID. Repeated text keeps separate spans. A missing field carries an explanation. Supported statements carry evidence. A reviewer can correct a finding and the original quote remains inspectable.
+
+Status is Confirmed, Unclear or Missing. Decision kind, phase and conditions are separate. A client can confirm that payments are excluded without creating a launch payment task. The checklist projection includes confirmed launch deliverables plus explicitly labelled reviewer items. All copy operations use the same selectors as the visible output. Unknown clauses are queued for human review. A required reservation outcome and its open implementation choice have separate IDs.
+
+A reply preview contains the targeted decision, prior and proposed values, exact reply source, affected records, remaining gaps and the current revision. Apply rejects a stale preview. Previously edited wording requires a choice. A contradictory reply requires explicit review. Undo restores the affected record patches and wording only when their corresponding values are still current. Other decisions and their edits survive. The history retains both the reply and the undo entry.
+
+React and strict TypeScript implement the UI and contracts. Vite bundles the app and its worker. CSS handles transitions, the product preview and reduced motion. React renders project strings as text. There is no runtime LLM, analytics, backend, login, remote font, service worker or project storage. The hosting origin serves the static app over HTTPS. The clipboard is the only data export action.
+
+## Three improvements under review
+
+| Planned commitment | Observable behaviour | Evidence |
+| --- | --- | --- |
+| Preserve exclusions, timing and contradictions | Launch + later work stays separate. Conflicting launch instructions expose both quotes and withhold the item from the checklist. Distinct conditions retain separate decisions. | Analysis tests, boundary tests, Scope intelligence and the 20-case evaluation |
+| Say which decision the question blocks | A booking link and a custom form require different effort. Scope-changing decisions precede date, ownership and design preferences. Each question has an explanation. The copied message contains only client-facing questions. | Pottery questions, rule tests and browser walkthrough |
+| Apply a client reply with a visible change | The existing-link reply updates the reservation line, keeps the URL open and can be reversed. The same flow handles ownership or a date. Stale, vague and manual-edit cases are covered. | State and browser tests, reply preview screenshot and history |
+
+## Test observations
+
+| Local release check | Observed result |
+| --- | --- |
+| Clean install, lint, strict typecheck, Vite production build | Passed with Node 24.14.1. On Windows the first clean install encountered an in-use esbuild executable. Stopping the project preview allowed the clean install to finish. The preview was restarted. |
+| Vitest | 100/100 domain and review-state cases passed. |
+| Playwright and axe | 17/17 production-browser tests on the verified baseline. The accessibility test scans seven screens and states. The first scan found one inappropriate ARIA label on the example step indicator. Adding its graphic role produced zero reported violations on all seven. |
+| Dependency audit | Zero reported npm advisories, including development dependencies. npm marks the installed ESLint 9 release as out of support. |
+| Static privacy protection | The production Content Security Policy disables outgoing fetch, XHR and socket connections. The app and its worker load from the hosting origin. The development server uses its own hot-reload connection. |
+
+- Baseline lint passed. Typecheck/build stopped on `Array.findLast`, Vitest had no test files and the earlier test dependencies had advisories. The ES2022-compatible search and Vitest upgrade resolved those baseline failures.
+- The initial domain run passed 80/81. “We want the website ASAP.” incorrectly produced a missing timeline. The parser now cites the urgency as unclear. The original case remains in the suite.
+- The initial 16-case browser suite passed 13. Two failures used ambiguous test locators. One revealed a real focus issue in the reply dialog. Scoped role locators and explicit initial textarea focus fixed the three failures. The subsequent browser run passed 16/16.
+- The separate 20-request engineering evaluation was frozen before its first run. It includes five minimal pairs and ten additional requests. First run found 37/37 labelled launch deliverables, 0/37 unexpected launch items, 4/4 labelled exclusions, 2/2 labelled conflicts, 20/20 requests with an acceptable first blocker among the top three, and 69/69 valid citation slices. The JSON files preserve each input, expected and actual topics, finding values, classifications, quotes, pass/fail and misses. Matching offsets is a mechanical check. Independent human judgement about meaning is pending.
+- Inputs, replies, reviewer text and undo were exercised in a fresh browser context. The privacy test checks request bodies/URLs, the route, origin of resources, local/session storage, IndexedDB, Cache Storage and reload. A blocked clipboard exposes selectable current text.
+- Verify the exact matching source revision and deployment with the GitHub Actions run for the release. Automated browser checks cover desktop Chrome/Chromium at 390, 768 and 1440 CSS pixels, keyboard navigation and reduced motion. Axe results supplement the browser checks.
+
+[First evaluation](evidence/evaluation-first.json) · [Same-input regression evaluation](evidence/evaluation-regression.json) · [Desktop workspace](evidence/workspace-desktop.png) · [Mobile workspace](evidence/workspace-mobile.png) · [Reply preview](evidence/reply-preview.png)
+
+## Team and material disclosures
+
+| Participant | Planned responsibility |
+| --- | --- |
+| Gaurav Wakle · lead | Scope, decision contract, integration, reply lifecycle, deployment and judge walkthrough |
+| Savinay Pathak | Parsing, evidence spans, phase/negation/conflicts, question order and rule tests |
+| Rudransh Jaiswal | Responsive workspace, editing, highlighting, motion and accessibility |
+| Pranad Bhale | Evaluation cases, browser verification, freelancer pilot and regression evidence |
+
+Gaurav supplied the problem, team roster, workflow and acceptance scenarios. OpenAI Codex significantly assisted with the initial scaffold, implementation, fixtures, documentation and automated verification. Team members should record their actual personal work and explain it before submitting contributions. This register records planned ownership only.
+
+React/React DOM (MIT), Vite and its React plugin (MIT), TypeScript (Apache-2.0), ESLint and Vitest (MIT), Playwright (Apache-2.0), axe-core (MPL-2.0), Lucide (ISC, with inherited icon notices), and locally hosted Geist (SIL OFL-1.1) are external components. Exact versions are in the lockfile. The team supplied the pottery example. The test inputs are synthetic engineering examples. The CSS, screens and text interactions were implemented in this repository. GitHub provides the repository, Actions and Pages hosting.
+
+## Limitations and next evidence
+
+- Deterministic rules cover English website, portfolio and landing-page requests. Complex cross-sentence references, unfamiliar features, mixed-language messages, alternatives and subtle revision intent can need human correction. Inspect source evidence before sending the brief.
+- Relative date expressions are kept in client wording. A precise calendar date, locale or timezone may still need the client’s answer. Questions are qualitative decision priorities. The product does not calculate a monetary quote.
+- One tab supports one review. Copy before reload. There is no account sync, durable project history or multi-user editing.
+- Automated checks are engineering evidence. Three freelancer sessions, two independent label reviewers, a usability-driven fix/retest and each member’s actual contribution declaration remain open. Native Safari, Firefox and real assistive-technology user sessions are additional coverage opportunities.
+- Extend vocabulary and conditional/reply coverage using failures observed during the pilot. Future work can explore a local model on a new labelled set while preserving citation and human-review guarantees.
+
+[Freelancer pilot](PILOT.md) · [Official rubric](https://docs.google.com/document/d/1eaj1BcBkqxv03VBtTcBCkiPiOsy82leh/edit) · [Vite static deployment](https://vite.dev/guide/static-deploy) · [Playwright assertions](https://playwright.dev/docs/test-assertions) · [Safe text rendering guidance](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)

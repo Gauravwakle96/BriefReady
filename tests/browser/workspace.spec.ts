@@ -1,0 +1,188 @@
+import { test, expect } from '@playwright/test'
+import type { Page } from '@playwright/test'
+import { mkdir } from 'node:fs/promises'
+import { pottery } from '../../src/domain/sample'
+
+async function openExample(page:Page) {
+  await page.goto('./')
+  await page.getByRole('button',{name:'Try the example'}).click()
+  await expect(page.getByRole('heading',{name:'Pottery workshop',level:1})).toBeVisible()
+}
+async function analyseText(page:Page,text:string) {
+  await page.goto('./#new')
+  await page.getByLabel('Original client request').fill(text)
+  await page.getByRole('button',{name:'Analyse request'}).click()
+  await expect(page.getByRole('region',{name:'Requirements'})).toBeVisible()
+}
+const button=(page:Page,name:string)=>page.getByRole('button',{name,exact:true})
+const output=(page:Page)=>page.getByRole('region',{name:'Review outputs'})
+const view=(page:Page,name:RegExp)=>page.getByRole('navigation',{name:'Workspace views'}).getByRole('button',{name})
+async function questionsView(page:Page) {await view(page,/Client questions/).click()}
+async function previewBooking(page:Page,raw='Use our existing booking link.') {
+  await questionsView(page)
+  await page.getByRole('button',{name:'Record client reply'}).first().click()
+  await page.getByLabel('Client reply',{exact:true}).fill(raw)
+  await button(page,'Preview change').click()
+}
+async function evidence(page:Page,name:string) {
+  await mkdir('docs/evidence',{recursive:true})
+  await page.screenshot({path:'docs/evidence/'+name+'.png',animations:'disabled'})
+}
+
+test('original wording, exact payment quote and pre-quote launch checklist',async({page})=>{
+  await openExample(page)
+  await button(page,'Inspect Online payments').click()
+  await expect(page.getByLabel('Source text')).toContainText(pottery.text)
+  await expect(page.locator('.source-sheet mark')).toHaveText('No online payments at launch.')
+  await output(page).getByRole('button',{name:'Checklist',exact:true}).click()
+  await expect(output(page).getByRole('checkbox')).toHaveCount(3)
+  await expect(output(page)).not.toContainText('payments')
+  await evidence(page,'workspace-desktop')
+})
+test('pottery reply preview, client URL dependency, Undo and retry in the real workspace',async({page})=>{
+  await openExample(page);await previewBooking(page)
+  const dialog=page.getByRole('dialog')
+  await expect(dialog).toContainText('Provide a way to reserve a seat')
+  await expect(dialog).toContainText('Add the client’s existing booking link')
+  await expect(dialog).toContainText('Booking URL — To be confirmed')
+  await evidence(page,'reply-preview')
+  await button(page,'Apply change').click()
+  await expect(page.getByRole('heading',{name:/exact URL/})).toBeVisible()
+  await view(page,/^Review$/).click();await expect(output(page)).toContainText('Add the client’s existing booking link')
+  await output(page).getByRole('button',{name:'Checklist',exact:true}).click()
+  await expect(output(page)).toContainText('existing booking link')
+  await button(page,'Undo').click()
+  await expect(output(page)).toContainText('Provide a way to reserve a seat')
+  await previewBooking(page);await button(page,'Apply change').click()
+  await view(page,/History/).click();await expect(page.getByRole('heading',{name:'Change history'})).toBeVisible()
+  await expect(page.getByText('Undid Applied reply for Reservation method',{exact:true})).toBeVisible()
+})
+test('fresh contradictory launch statements and distinct phase evidence',async({page})=>{
+  await analyseText(page,'Build a portfolio. Add payments at launch. No payments at launch. Add payments in phase two.')
+  await page.getByLabel('Filter findings').selectOption('conflict')
+  await button(page,'Inspect Online payments').click()
+  await button(page,'Highlight evidence 2 for Online payments').click()
+  await expect(page.locator('.source-sheet mark')).toHaveText('No payments at launch.')
+  await view(page,/Scope intelligence/).click()
+  await expect(page.getByText('Conflicting instructions',{exact:false}).first()).toBeVisible()
+  await page.getByText('Future phases',{exact:false}).first().click()
+  await expect(page.locator('.scope-group[open]')).toContainText(['Phase two'])
+})
+test('manual items, checkbox, editing, remove and restore',async({page})=>{
+  await openExample(page);await output(page).getByRole('button',{name:'Checklist',exact:true}).click()
+  await button(page,'Add item').click();await page.getByLabel('Reviewer wording').fill('Check the venue address')
+  await button(page,'Save changes').click();await page.getByRole('checkbox',{name:/Check the venue address/}).check()
+  await button(page,'Edit Check the venue address').click();await page.getByRole('dialog').getByRole('textbox',{name:'Reviewer wording'}).fill('Check final venue address');await button(page,'Save changes').click()
+  await expect(page.getByRole('checkbox',{name:/Check final venue address/})).toBeChecked()
+  await button(page,'Remove Check the venue address from checklist').click()
+  await expect(page.getByRole('checkbox',{name:/venue/})).toHaveCount(0)
+  await button(page,'Restore Check the venue address').click()
+  await expect(page.getByRole('checkbox',{name:/final venue/})).toBeChecked()
+})
+test('a manual edit on the affected line needs an explicit merge choice',async({page})=>{
+  await openExample(page);await output(page).getByRole('button',{name:'Checklist',exact:true}).click()
+  await button(page,'Edit Reservations').click();await page.getByLabel('Reviewer wording').fill('Hold a workshop place');await button(page,'Save changes').click()
+  await previewBooking(page);await expect(button(page,'Apply change')).toBeDisabled()
+  await page.getByRole('radio',{name:'Keep my wording'}).check();await button(page,'Apply change').click()
+  await view(page,/^Review$/).click();await expect(output(page)).toContainText('Hold a workshop place')
+})
+test('unfamiliar text can be classified and labelled as reviewer wording',async({page})=>{
+  await analyseText(page,'Calibrate our starlight relay.')
+  await page.getByLabel('Search findings').fill('starlight')
+  await button(page,'Inspect Review this wording').click();await button(page,'Correct finding').click()
+  const dialog=page.getByRole('dialog')
+  await dialog.getByRole('combobox',{name:'Status',exact:true}).selectOption('confirmed')
+  await dialog.getByRole('combobox',{name:'Category',exact:true}).selectOption('deliverable')
+  await dialog.getByLabel('Reviewed wording').fill('Calibrate the relay')
+  await button(page,'Save correction').click()
+  await output(page).getByRole('button',{name:'Checklist',exact:true}).click()
+  await expect(output(page)).toContainText('Calibrate the relay');await expect(output(page)).toContainText('Reviewer wording')
+})
+test('all three clipboard-denied outputs remain selectable with up-to-date content',async({page})=>{
+  await page.addInitScript(()=>{Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw new Error('Clipboard denied')}}})})
+  await openExample(page)
+  for(const [name,pattern] of [['Copy brief','Pottery workshop'],['Copy checklist','Display the schedule'],['Copy questions','How should visitors']] as const){
+    if(name==='Copy checklist') await output(page).getByRole('button',{name:'Checklist',exact:true}).click()
+    if(name==='Copy questions') await questionsView(page)
+    await button(page,name).click()
+    await expect(page.getByRole('textbox',{name:'Text to copy'})).toHaveValue(new RegExp(pattern))
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+  }
+})
+test('clipboard succeeds and reflects current checklist completion',async({page,context})=>{
+  await context.grantPermissions(['clipboard-read','clipboard-write'])
+  await openExample(page);await output(page).getByRole('button',{name:'Checklist',exact:true}).click()
+  await page.getByRole('checkbox',{name:/Display the schedule/}).check()
+  await button(page,'Copy checklist').click()
+  await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain('[x] Display the schedule')
+})
+test('blank, over-limit and original replacement can recover',async({page})=>{
+  await page.goto('./#new');await button(page,'Analyse request').click();await expect(page.getByRole('alert')).toContainText('Paste')
+  const input=page.getByLabel('Original client request');await expect(input).toBeFocused()
+  await input.fill('w'.repeat(20001));await button(page,'Analyse request').click();await expect(page.getByRole('alert')).toContainText('20,000')
+  await button(page,'Load pottery example').click();await button(page,'Load example').click()
+  await button(page,'Analyse request').click();await expect(page.getByRole('heading',{name:'Pottery workshop',exact:true})).toBeVisible()
+  await button(page,'Edit original input').click();await input.fill('Build a new site.');await button(page,'Analyse request').click()
+  await button(page,'Cancel').click();await page.getByRole('link',{name:'Current brief'}).click()
+  await expect(page.getByLabel('Source text')).toHaveText(pottery.text)
+})
+test('vague reply stays open and a different topic can resolve',async({page})=>{
+  await openExample(page);await previewBooking(page,'We might use a booking link.')
+  await expect(page.getByRole('dialog')).toContainText('Decision stays open');await expect(button(page,'Apply change')).toHaveCount(0)
+  await page.keyboard.press('Escape');await page.locator('.question-row').filter({hasText:'What date'}).getByRole('button').click()
+  await page.getByLabel('Client reply',{exact:true}).fill('Launch on 19 April 2027.')
+  await button(page,'Preview change').click();await button(page,'Apply change').click()
+  await expect(page.getByRole('heading',{name:/What date/})).toHaveCount(0)
+})
+test('privacy covers input, edits, reply, storage, network and reload',async({page,context})=>{
+  const privateText='PrivateClient_73a1',privateReply='PrivateReply_8906',privateEdit='PrivateEdit_4467'
+  const requests:string[]=[]
+  context.on('request',r=>requests.push(r.url()+' '+(r.postData()??'')))
+  await analyseText(page,pottery.text+' '+privateText+'.')
+  await output(page).getByRole('button',{name:'Checklist',exact:true}).click()
+  await button(page,'Edit Schedule').click();await page.getByLabel('Reviewer wording').fill(privateEdit);await button(page,'Save changes').click()
+  await previewBooking(page,'Use our existing booking link. '+privateReply+'.');await button(page,'Apply change').click()
+  await expect(page.getByRole('heading',{name:/exact URL/})).toBeVisible()
+  const saved=await page.evaluate(async()=>({local:localStorage.length,session:sessionStorage.length,indexed:(await indexedDB.databases()).length,caches:(await caches.keys()).length}))
+  expect(saved).toEqual({local:0,session:0,indexed:0,caches:0})
+  for(const value of [privateText,privateEdit,privateReply]){expect(page.url()).not.toContain(value);expect(requests.join(' ')).not.toContain(value)}
+  expect(requests.every(r=>r.startsWith(new URL(page.url()).origin+'/'))).toBe(true)
+  await page.reload();await expect(page.getByRole('heading',{name:'Your first brief starts here.'})).toBeVisible()
+  await expect(page.locator('body')).not.toContainText(privateText)
+})
+test('landing preview, dashboard, privacy and clear controls are functional',async({page})=>{
+  await page.goto('./');await button(page,'Request').click();await expect(page.locator('.paper-request')).toHaveText(pottery.text)
+  await button(page,'Brief').click();await expect(page.locator('.sample-checks li')).toHaveCount(3)
+  await button(page,'Play walkthrough').click();await button(page,'Pause walkthrough').click()
+  await evidence(page,'landing')
+  await page.getByRole('link',{name:'Dashboard',exact:true}).click()
+  await button(page,'Open pottery example').click();await page.getByRole('link',{name:'Settings',exact:true}).click()
+  await page.getByRole('checkbox',{name:'Reduce motion in this tab'}).check()
+  await expect(page.locator('html')).toHaveAttribute('data-motion','reduce')
+  await button(page,'Clear session').click();await page.getByRole('dialog').getByRole('button',{name:'Clear session'}).click()
+  await expect(page.getByRole('heading',{name:'Your first brief starts here.'})).toBeVisible()
+})
+for(const width of [390,768,1440]){
+  test('layout, input and evidence at '+width+'px with reduced motion',async({page})=>{
+    await page.setViewportSize({width,height:840});await page.emulateMedia({reducedMotion:'reduce'})
+    await page.goto('./');await expect(page.getByRole('heading',{level:1})).toBeVisible()
+    expect(await page.locator('.word').first().evaluate(e=>parseFloat(getComputedStyle(e).animationDuration))).toBeLessThan(0.01)
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+    await analyseText(page,pottery.text+'\n'+('LONGTOKEN'.repeat(160)))
+    await button(page,'Inspect Online payments').click();await expect(page.locator('.finding.active')).toContainText('No online payments at launch.')
+    if(width<1100) await page.getByRole('navigation',{name:'Review panels'}).getByRole('button',{name:'Source',exact:true}).click()
+    await expect(page.locator('.source-sheet mark')).toHaveText('No online payments at launch.')
+    if(width<1100) await page.getByRole('navigation',{name:'Review panels'}).getByRole('button',{name:'Output',exact:true}).click()
+    await expect(output(page)).toBeVisible()
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+    if(width===390) await evidence(page,'workspace-mobile')
+  })
+}
+test('keyboard flow restores dialog focus and announces edits',async({page})=>{
+  await openExample(page);await button(page,'Inspect Schedule').focus();await page.keyboard.press('Enter')
+  await expect(button(page,'Inspect Schedule')).toBeFocused();await button(page,'Correct finding').focus();await page.keyboard.press('Enter')
+  await expect(page.getByRole('dialog')).toBeVisible();await page.keyboard.press('Escape');await expect(button(page,'Correct finding')).toBeFocused()
+  await view(page,/Client questions/).focus();await page.keyboard.press('Enter');await button(page,'Record client reply').first().focus();await page.keyboard.press('Enter')
+  await expect(page.getByLabel('Client reply',{exact:true})).toBeFocused()
+})

@@ -1,0 +1,2099 @@
+{
+  "datasetSha256": "6cbdb5313990c9c97e246193f882465db2681d63f4462673e057ca9952013694",
+  "capturedAt": "2026-12-10T21:24:59.629Z",
+  "labelling": "Single-author engineering labels. Independent human adjudication pending.",
+  "tally": {
+    "expectedLaunch": 37,
+    "foundLaunch": 37,
+    "generatedLaunch": 37,
+    "unsupportedLaunch": 0,
+    "exactCitations": 69,
+    "citations": 69,
+    "blockersInTopThree": 20,
+    "requests": 20,
+    "expectedExclusions": 4,
+    "observedExclusions": 4,
+    "expectedConflicts": 2,
+    "observedConflicts": 2
+  },
+  "passed": 20,
+  "results": [
+    {
+      "id": "A1",
+      "request": "Create a website for our climbing club. Add a contact form at launch. We will supply the copy.",
+      "launch": [
+        "scope",
+        "contact"
+      ],
+      "excluded": [],
+      "conflicts": [],
+      "firstBlockers": [
+        "launch-date",
+        "acceptance"
+      ],
+      "actual": {
+        "launch": [
+          "scope",
+          "contact"
+        ],
+        "excluded": [],
+        "conflicts": [],
+        "topThree": [
+          "launch-date",
+          "acceptance"
+        ],
+        "findings": [
+          {
+            "topic": "scope",
+            "value": "Build a website for climbing club",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 39,
+                "quote": "Create a website for our climbing club."
+              }
+            ]
+          },
+          {
+            "topic": "contact",
+            "value": "Add a contact form",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 40,
+                "end": 69,
+                "quote": "Add a contact form at launch."
+              }
+            ]
+          },
+          {
+            "topic": "ownership-copy",
+            "value": "We will supply the copy",
+            "status": "confirmed",
+            "kind": "client",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 70,
+                "end": 94,
+                "quote": "We will supply the copy."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "A2",
+      "request": "Create a website for our climbing club. No contact form at launch. We will supply the copy.",
+      "launch": [
+        "scope"
+      ],
+      "excluded": [
+        "contact"
+      ],
+      "conflicts": [],
+      "firstBlockers": [
+        "launch-date",
+        "acceptance"
+      ],
+      "actual": {
+        "launch": [
+          "scope"
+        ],
+        "excluded": [
+          "contact"
+        ],
+        "conflicts": [],
+        "topThree": [
+          "launch-date",
+          "acceptance"
+        ],
+        "findings": [
+          {
+            "topic": "scope",
+            "value": "Build a website for climbing club",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 39,
+                "quote": "Create a website for our climbing club."
+              }
+            ]
+          },
+          {
+            "topic": "contact",
+            "value": "Contact form excluded",
+            "status": "confirmed",
+            "kind": "exclusion",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 40,
+                "end": 66,
+                "quote": "No contact form at launch."
+              }
+            ]
+          },
+          {
+            "topic": "ownership-copy",
+            "value": "We will supply the copy",
+            "status": "confirmed",
+            "kind": "client",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 67,
+                "end": 91,
+                "quote": "We will supply the copy."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "B1",
+      "request": "For our art fair, include the schedule. Add a photo gallery at launch.",
+      "launch": [
+        "schedule",
+        "gallery"
+      ],
+      "excluded": [],
+      "conflicts": [],
+      "firstBlockers": [
+        "launch-date",
+        "ownership-schedule"
+      ],
+      "actual": {
+        "launch": [
+          "schedule",
+          "gallery"
+        ],
+        "excluded": [],
+        "conflicts": [],
+        "topThree": [
+          "launch-date",
+          "ownership-schedule",
+          "coverage-0"
+        ],
+        "findings": [
+          {
+            "topic": "coverage-0",
+            "value": "For our art fair",
+            "status": "unclear",
+            "kind": "coverage",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 16,
+                "quote": "For our art fair"
+              }
+            ]
+          },
+          {
+            "topic": "schedule",
+            "value": "Display the schedule",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 18,
+                "end": 39,
+                "quote": "include the schedule."
+              }
+            ]
+          },
+          {
+            "topic": "gallery",
+            "value": "Show a gallery of images",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 40,
+                "end": 70,
+                "quote": "Add a photo gallery at launch."
+              }
+            ]
+          },
+          {
+            "topic": "ownership-schedule",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "B2",
+      "request": "For our art fair, include the schedule. Add a photo gallery in phase two.",
+      "launch": [
+        "schedule"
+      ],
+      "excluded": [],
+      "conflicts": [],
+      "firstBlockers": [
+        "launch-date",
+        "ownership-schedule"
+      ],
+      "actual": {
+        "launch": [
+          "schedule"
+        ],
+        "excluded": [],
+        "conflicts": [],
+        "topThree": [
+          "launch-date",
+          "ownership-schedule",
+          "coverage-0"
+        ],
+        "findings": [
+          {
+            "topic": "coverage-0",
+            "value": "For our art fair",
+            "status": "unclear",
+            "kind": "coverage",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 16,
+                "quote": "For our art fair"
+              }
+            ]
+          },
+          {
+            "topic": "schedule",
+            "value": "Display the schedule",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 18,
+                "end": 39,
+                "quote": "include the schedule."
+              }
+            ]
+          },
+          {
+            "topic": "gallery",
+            "value": "Show a gallery of images",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "phase-two",
+            "quotes": [
+              {
+                "start": 40,
+                "end": 73,
+                "quote": "Add a photo gallery in phase two."
+              }
+            ]
+          },
+          {
+            "topic": "ownership-schedule",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "C1",
+      "request": "Build a site for our theatre. Include online payments.",
+      "launch": [
+        "scope",
+        "payments"
+      ],
+      "excluded": [],
+      "conflicts": [],
+      "firstBlockers": [
+        "launch-date",
+        "ownership-copy"
+      ],
+      "actual": {
+        "launch": [
+          "scope",
+          "payments"
+        ],
+        "excluded": [],
+        "conflicts": [],
+        "topThree": [
+          "launch-date",
+          "ownership-copy",
+          "acceptance"
+        ],
+        "findings": [
+          {
+            "topic": "scope",
+            "value": "Build a site for theatre",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 29,
+                "quote": "Build a site for our theatre."
+              }
+            ]
+          },
+          {
+            "topic": "payments",
+            "value": "Accept online payments",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 30,
+                "end": 54,
+                "quote": "Include online payments."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "ownership-copy",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "C2",
+      "request": "Build a site for our theatre. Include online payments only if the producer approves.",
+      "launch": [
+        "scope"
+      ],
+      "excluded": [],
+      "conflicts": [],
+      "firstBlockers": [
+        "payments"
+      ],
+      "actual": {
+        "launch": [
+          "scope"
+        ],
+        "excluded": [],
+        "conflicts": [],
+        "topThree": [
+          "payments",
+          "launch-date",
+          "ownership-copy"
+        ],
+        "findings": [
+          {
+            "topic": "scope",
+            "value": "Build a site for theatre",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 29,
+                "quote": "Build a site for our theatre."
+              }
+            ]
+          },
+          {
+            "topic": "payments",
+            "value": "Accept online payments",
+            "status": "unclear",
+            "kind": "conditional",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 30,
+                "end": 84,
+                "quote": "Include online payments only if the producer approves."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "ownership-copy",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "D1",
+      "request": "Build a landing page. No user accounts at launch. Add user accounts at launch.",
+      "launch": [
+        "scope"
+      ],
+      "excluded": [],
+      "conflicts": [
+        "accounts"
+      ],
+      "firstBlockers": [
+        "accounts"
+      ],
+      "actual": {
+        "launch": [
+          "scope"
+        ],
+        "excluded": [],
+        "conflicts": [
+          "accounts"
+        ],
+        "topThree": [
+          "accounts",
+          "launch-date",
+          "ownership-copy"
+        ],
+        "findings": [
+          {
+            "topic": "scope",
+            "value": "Build a landing page",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 21,
+                "quote": "Build a landing page."
+              }
+            ]
+          },
+          {
+            "topic": "accounts",
+            "value": "Review conflicting instructions",
+            "status": "unclear",
+            "kind": "conflict",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 22,
+                "end": 49,
+                "quote": "No user accounts at launch."
+              },
+              {
+                "start": 50,
+                "end": 78,
+                "quote": "Add user accounts at launch."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "ownership-copy",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "D2",
+      "request": "Build a landing page. No user accounts at launch. Add user accounts after launch.",
+      "launch": [
+        "scope"
+      ],
+      "excluded": [
+        "accounts"
+      ],
+      "conflicts": [],
+      "firstBlockers": [
+        "launch-date",
+        "ownership-copy"
+      ],
+      "actual": {
+        "launch": [
+          "scope"
+        ],
+        "excluded": [
+          "accounts"
+        ],
+        "conflicts": [],
+        "topThree": [
+          "launch-date",
+          "ownership-copy",
+          "acceptance"
+        ],
+        "findings": [
+          {
+            "topic": "scope",
+            "value": "Build a landing page",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 21,
+                "quote": "Build a landing page."
+              }
+            ]
+          },
+          {
+            "topic": "accounts",
+            "value": "User accounts excluded",
+            "status": "confirmed",
+            "kind": "exclusion",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 22,
+                "end": 49,
+                "quote": "No user accounts at launch."
+              }
+            ]
+          },
+          {
+            "topic": "accounts",
+            "value": "Support user accounts",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "later",
+            "quotes": [
+              {
+                "start": 50,
+                "end": 81,
+                "quote": "Add user accounts after launch."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "ownership-copy",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "E1",
+      "request": "Design a website for our lecture series. Display the schedule. Launch by 18 May 2027.",
+      "launch": [
+        "scope",
+        "schedule"
+      ],
+      "excluded": [],
+      "conflicts": [],
+      "firstBlockers": [
+        "ownership-schedule"
+      ],
+      "actual": {
+        "launch": [
+          "scope",
+          "schedule"
+        ],
+        "excluded": [],
+        "conflicts": [],
+        "topThree": [
+          "ownership-schedule",
+          "acceptance"
+        ],
+        "findings": [
+          {
+            "topic": "scope",
+            "value": "Build a website for lecture series",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 40,
+                "quote": "Design a website for our lecture series."
+              }
+            ]
+          },
+          {
+            "topic": "schedule",
+            "value": "Display the schedule",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 41,
+                "end": 62,
+                "quote": "Display the schedule."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "18 May 2027",
+            "status": "confirmed",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 63,
+                "end": 85,
+                "quote": "Launch by 18 May 2027."
+              }
+            ]
+          },
+          {
+            "topic": "ownership-schedule",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "E2",
+      "request": "Design a website for our lecture series. Display the schedule. Launch soon.",
+      "launch": [
+        "scope",
+        "schedule"
+      ],
+      "excluded": [],
+      "conflicts": [],
+      "firstBlockers": [
+        "launch-date"
+      ],
+      "actual": {
+        "launch": [
+          "scope",
+          "schedule"
+        ],
+        "excluded": [],
+        "conflicts": [],
+        "topThree": [
+          "launch-date",
+          "ownership-schedule",
+          "acceptance"
+        ],
+        "findings": [
+          {
+            "topic": "scope",
+            "value": "Build a website for lecture series",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 40,
+                "quote": "Design a website for our lecture series."
+              }
+            ]
+          },
+          {
+            "topic": "schedule",
+            "value": "Display the schedule",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 41,
+                "end": 62,
+                "quote": "Display the schedule."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "soon",
+            "status": "unclear",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 63,
+                "end": 75,
+                "quote": "Launch soon."
+              }
+            ]
+          },
+          {
+            "topic": "ownership-schedule",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "F1",
+      "request": "Build a portfolio for our calligrapher. Include testimonials and a newsletter. We will write the copy.",
+      "launch": [
+        "scope",
+        "testimonials",
+        "newsletter"
+      ],
+      "excluded": [],
+      "conflicts": [],
+      "firstBlockers": [
+        "launch-date",
+        "acceptance"
+      ],
+      "actual": {
+        "launch": [
+          "scope",
+          "newsletter",
+          "testimonials"
+        ],
+        "excluded": [],
+        "conflicts": [],
+        "topThree": [
+          "launch-date",
+          "acceptance"
+        ],
+        "findings": [
+          {
+            "topic": "scope",
+            "value": "Build a portfolio for calligrapher",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 39,
+                "quote": "Build a portfolio for our calligrapher."
+              }
+            ]
+          },
+          {
+            "topic": "newsletter",
+            "value": "Add a newsletter sign-up",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 40,
+                "end": 78,
+                "quote": "Include testimonials and a newsletter."
+              }
+            ]
+          },
+          {
+            "topic": "testimonials",
+            "value": "Display testimonials",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 40,
+                "end": 78,
+                "quote": "Include testimonials and a newsletter."
+              }
+            ]
+          },
+          {
+            "topic": "ownership-copy",
+            "value": "We will write the copy",
+            "status": "confirmed",
+            "kind": "client",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 79,
+                "end": 102,
+                "quote": "We will write the copy."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "F2",
+      "request": "Make a restaurant site. Add a way to reserve a table and show the menu. No online payments at launch.",
+      "launch": [
+        "scope",
+        "reservations",
+        "menu"
+      ],
+      "excluded": [
+        "payments"
+      ],
+      "conflicts": [],
+      "firstBlockers": [
+        "reservation-method"
+      ],
+      "actual": {
+        "launch": [
+          "scope",
+          "reservations",
+          "menu"
+        ],
+        "excluded": [
+          "payments"
+        ],
+        "conflicts": [],
+        "topThree": [
+          "reservation-method",
+          "launch-date",
+          "ownership-menu"
+        ],
+        "findings": [
+          {
+            "topic": "scope",
+            "value": "Build a site",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 23,
+                "quote": "Make a restaurant site."
+              }
+            ]
+          },
+          {
+            "topic": "reservations",
+            "value": "Provide reserve a table",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 24,
+                "end": 52,
+                "quote": "Add a way to reserve a table"
+              }
+            ]
+          },
+          {
+            "topic": "reservation-method",
+            "value": "A way to reserve was requested",
+            "status": "unclear",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 24,
+                "end": 52,
+                "quote": "Add a way to reserve a table"
+              }
+            ]
+          },
+          {
+            "topic": "menu",
+            "value": "Display the menu",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 57,
+                "end": 71,
+                "quote": "show the menu."
+              }
+            ]
+          },
+          {
+            "topic": "payments",
+            "value": "Online payments excluded",
+            "status": "confirmed",
+            "kind": "exclusion",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 72,
+                "end": 101,
+                "quote": "No online payments at launch."
+              }
+            ]
+          },
+          {
+            "topic": "ownership-menu",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "F3",
+      "request": "We need a website for a ceramics exhibition. Add a location map. The budget is INR 65000. The developer will provide the final copy.",
+      "launch": [
+        "scope",
+        "map"
+      ],
+      "excluded": [],
+      "conflicts": [],
+      "firstBlockers": [
+        "launch-date",
+        "acceptance"
+      ],
+      "actual": {
+        "launch": [
+          "scope",
+          "map"
+        ],
+        "excluded": [],
+        "conflicts": [],
+        "topThree": [
+          "launch-date",
+          "acceptance"
+        ],
+        "findings": [
+          {
+            "topic": "scope",
+            "value": "Build a website for ceramics exhibition",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 44,
+                "quote": "We need a website for a ceramics exhibition."
+              }
+            ]
+          },
+          {
+            "topic": "map",
+            "value": "Show a location map",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 45,
+                "end": 64,
+                "quote": "Add a location map."
+              }
+            ]
+          },
+          {
+            "topic": "budget",
+            "value": "The budget is INR 65000",
+            "status": "confirmed",
+            "kind": "budget",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 65,
+                "end": 89,
+                "quote": "The budget is INR 65000."
+              }
+            ]
+          },
+          {
+            "topic": "ownership-copy",
+            "value": "The developer will provide the final copy",
+            "status": "confirmed",
+            "kind": "developer",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 90,
+                "end": 132,
+                "quote": "The developer will provide the final copy."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "F4",
+      "request": "Create a site for our bicycle shop. Include a product catalog and a shopping cart. Add online payments in phase three.",
+      "launch": [
+        "scope",
+        "catalog",
+        "cart"
+      ],
+      "excluded": [],
+      "conflicts": [],
+      "firstBlockers": [
+        "launch-date",
+        "ownership-copy"
+      ],
+      "actual": {
+        "launch": [
+          "scope",
+          "catalog",
+          "cart"
+        ],
+        "excluded": [],
+        "conflicts": [],
+        "topThree": [
+          "launch-date",
+          "ownership-copy",
+          "acceptance"
+        ],
+        "findings": [
+          {
+            "topic": "scope",
+            "value": "Build a site for bicycle shop",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 35,
+                "quote": "Create a site for our bicycle shop."
+              }
+            ]
+          },
+          {
+            "topic": "catalog",
+            "value": "Display a product catalog",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 36,
+                "end": 82,
+                "quote": "Include a product catalog and a shopping cart."
+              }
+            ]
+          },
+          {
+            "topic": "cart",
+            "value": "Provide a shopping cart",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 36,
+                "end": 82,
+                "quote": "Include a product catalog and a shopping cart."
+              }
+            ]
+          },
+          {
+            "topic": "payments",
+            "value": "Accept online payments",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "phase-three",
+            "quotes": [
+              {
+                "start": 83,
+                "end": 118,
+                "quote": "Add online payments in phase three."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "ownership-copy",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "F5",
+      "request": "Display a contact form. A blog would be optional. We will send photos. Go live on 2 October 2027.",
+      "launch": [
+        "contact"
+      ],
+      "excluded": [],
+      "conflicts": [],
+      "firstBlockers": [
+        "blog"
+      ],
+      "actual": {
+        "launch": [
+          "contact"
+        ],
+        "excluded": [],
+        "conflicts": [],
+        "topThree": [
+          "blog",
+          "ownership-copy",
+          "acceptance"
+        ],
+        "findings": [
+          {
+            "topic": "contact",
+            "value": "Add a contact form",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 23,
+                "quote": "Display a contact form."
+              }
+            ]
+          },
+          {
+            "topic": "blog",
+            "value": "Add a blog",
+            "status": "unclear",
+            "kind": "conditional",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 24,
+                "end": 49,
+                "quote": "A blog would be optional."
+              }
+            ]
+          },
+          {
+            "topic": "ownership-photos",
+            "value": "We will send photos",
+            "status": "confirmed",
+            "kind": "client",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 50,
+                "end": 70,
+                "quote": "We will send photos."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "2 October 2027",
+            "status": "confirmed",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 71,
+                "end": 97,
+                "quote": "Go live on 2 October 2027."
+              }
+            ]
+          },
+          {
+            "topic": "ownership-copy",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "F6",
+      "request": "We need a class schedule. We will provide the final schedule. We also need a newsletter.",
+      "launch": [
+        "schedule",
+        "newsletter"
+      ],
+      "excluded": [],
+      "conflicts": [],
+      "firstBlockers": [
+        "launch-date",
+        "acceptance"
+      ],
+      "actual": {
+        "launch": [
+          "schedule",
+          "newsletter"
+        ],
+        "excluded": [],
+        "conflicts": [],
+        "topThree": [
+          "launch-date",
+          "acceptance"
+        ],
+        "findings": [
+          {
+            "topic": "schedule",
+            "value": "Display the schedule",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 25,
+                "quote": "We need a class schedule."
+              }
+            ]
+          },
+          {
+            "topic": "ownership-schedule",
+            "value": "We will provide the final schedule",
+            "status": "confirmed",
+            "kind": "client",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 26,
+                "end": 61,
+                "quote": "We will provide the final schedule."
+              }
+            ]
+          },
+          {
+            "topic": "newsletter",
+            "value": "Add a newsletter sign-up",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 62,
+                "end": 88,
+                "quote": "We also need a newsletter."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "F7",
+      "request": "Build a five-page website for our clinic. Add a search bar. No analytics at launch. Use WordPress.",
+      "launch": [
+        "scope",
+        "search"
+      ],
+      "excluded": [
+        "analytics"
+      ],
+      "conflicts": [],
+      "firstBlockers": [
+        "launch-date",
+        "ownership-copy"
+      ],
+      "actual": {
+        "launch": [
+          "scope",
+          "search"
+        ],
+        "excluded": [
+          "analytics"
+        ],
+        "conflicts": [],
+        "topThree": [
+          "launch-date",
+          "ownership-copy",
+          "acceptance"
+        ],
+        "findings": [
+          {
+            "topic": "scope",
+            "value": "Build a five-page website for clinic",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 41,
+                "quote": "Build a five-page website for our clinic."
+              }
+            ]
+          },
+          {
+            "topic": "search",
+            "value": "Add site search",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 42,
+                "end": 59,
+                "quote": "Add a search bar."
+              }
+            ]
+          },
+          {
+            "topic": "analytics",
+            "value": "Analytics excluded",
+            "status": "confirmed",
+            "kind": "exclusion",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 60,
+                "end": 83,
+                "quote": "No analytics at launch."
+              }
+            ]
+          },
+          {
+            "topic": "platform",
+            "value": "Use WordPress",
+            "status": "confirmed",
+            "kind": "constraint",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 84,
+                "end": 98,
+                "quote": "Use WordPress."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "ownership-copy",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "F8",
+      "request": "Build a landing page. Add a gallery. Exclude the gallery at launch. Let people reserve a seat.",
+      "launch": [
+        "scope",
+        "reservations"
+      ],
+      "excluded": [],
+      "conflicts": [
+        "gallery"
+      ],
+      "firstBlockers": [
+        "gallery"
+      ],
+      "actual": {
+        "launch": [
+          "scope",
+          "reservations"
+        ],
+        "excluded": [],
+        "conflicts": [
+          "gallery"
+        ],
+        "topThree": [
+          "gallery",
+          "reservation-method",
+          "launch-date"
+        ],
+        "findings": [
+          {
+            "topic": "scope",
+            "value": "Build a landing page",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 21,
+                "quote": "Build a landing page."
+              }
+            ]
+          },
+          {
+            "topic": "gallery",
+            "value": "Review conflicting instructions",
+            "status": "unclear",
+            "kind": "conflict",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 22,
+                "end": 36,
+                "quote": "Add a gallery."
+              },
+              {
+                "start": 37,
+                "end": 67,
+                "quote": "Exclude the gallery at launch."
+              }
+            ]
+          },
+          {
+            "topic": "reservations",
+            "value": "Provide a way to reserve a seat",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 68,
+                "end": 94,
+                "quote": "Let people reserve a seat."
+              }
+            ]
+          },
+          {
+            "topic": "reservation-method",
+            "value": "A way to reserve was requested",
+            "status": "unclear",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 68,
+                "end": 94,
+                "quote": "Let people reserve a seat."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "ownership-copy",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "F9",
+      "request": "Add a blog for launch. Add a downloadable brochure. Our goal is to inform new volunteers.",
+      "launch": [
+        "blog",
+        "download"
+      ],
+      "excluded": [],
+      "conflicts": [],
+      "firstBlockers": [
+        "launch-date",
+        "ownership-copy"
+      ],
+      "actual": {
+        "launch": [
+          "blog",
+          "download"
+        ],
+        "excluded": [],
+        "conflicts": [],
+        "topThree": [
+          "launch-date",
+          "ownership-copy",
+          "acceptance"
+        ],
+        "findings": [
+          {
+            "topic": "blog",
+            "value": "Add a blog",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 22,
+                "quote": "Add a blog for launch."
+              }
+            ]
+          },
+          {
+            "topic": "download",
+            "value": "Provide the requested download",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 23,
+                "end": 51,
+                "quote": "Add a downloadable brochure."
+              }
+            ]
+          },
+          {
+            "topic": "objective",
+            "value": "goal is to inform new volunteers",
+            "status": "confirmed",
+            "kind": "objective",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 52,
+                "end": 89,
+                "quote": "Our goal is to inform new volunteers."
+              }
+            ]
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "ownership-copy",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    },
+    {
+      "id": "F10",
+      "request": "For our members, add a login and a FAQ section. We can supply photos. For reference, their site already has payments.",
+      "launch": [
+        "accounts",
+        "faq"
+      ],
+      "excluded": [],
+      "conflicts": [],
+      "firstBlockers": [
+        "launch-date",
+        "ownership-copy"
+      ],
+      "actual": {
+        "launch": [
+          "accounts",
+          "faq"
+        ],
+        "excluded": [],
+        "conflicts": [],
+        "topThree": [
+          "scope",
+          "launch-date",
+          "ownership-copy"
+        ],
+        "findings": [
+          {
+            "topic": "coverage-0",
+            "value": "For our members",
+            "status": "unclear",
+            "kind": "coverage",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 0,
+                "end": 15,
+                "quote": "For our members"
+              }
+            ]
+          },
+          {
+            "topic": "accounts",
+            "value": "Support user accounts",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 17,
+                "end": 47,
+                "quote": "add a login and a FAQ section."
+              }
+            ]
+          },
+          {
+            "topic": "faq",
+            "value": "Add a FAQ section",
+            "status": "confirmed",
+            "kind": "deliverable",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 17,
+                "end": 47,
+                "quote": "add a login and a FAQ section."
+              }
+            ]
+          },
+          {
+            "topic": "ownership-photos",
+            "value": "We can supply photos",
+            "status": "confirmed",
+            "kind": "client",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 48,
+                "end": 69,
+                "quote": "We can supply photos."
+              }
+            ]
+          },
+          {
+            "topic": "coverage-70",
+            "value": "For reference, their site already has payments",
+            "status": "unclear",
+            "kind": "coverage",
+            "phase": "launch",
+            "quotes": [
+              {
+                "start": 70,
+                "end": 117,
+                "quote": "For reference, their site already has payments."
+              }
+            ]
+          },
+          {
+            "topic": "scope",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "launch-date",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "timing",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "ownership-copy",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "choice",
+            "phase": "launch",
+            "quotes": []
+          },
+          {
+            "topic": "acceptance",
+            "value": "To be confirmed",
+            "status": "missing",
+            "kind": "acceptance",
+            "phase": "launch",
+            "quotes": []
+          }
+        ]
+      },
+      "missing": [],
+      "unsupported": [],
+      "missingExclusions": [],
+      "missingConflicts": [],
+      "blockerFound": true,
+      "pass": true
+    }
+  ]
+}

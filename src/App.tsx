@@ -1,0 +1,66 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { ArrowRight, ArrowUpRight, BookOpen, ChevronRight, CircleCheck, ClipboardList, FileText, FlaskConical, LayoutDashboard, LockKeyhole, Monitor, Plus, Settings2, ShieldCheck, Trash2 } from 'lucide-react'
+import { analyse } from './domain/analyse'
+import type { Analysis, ProjectInput } from './domain/model'
+import { emptyProject, pottery } from './domain/sample'
+import { startReview, visibleDecisions } from './domain/review'
+import type { Review } from './domain/review'
+import { checklist } from './domain/output'
+import { Brand, Modal } from './ui/common'
+import { Landing } from './ui/Landing'
+import { Intake } from './ui/Intake'
+import { Workspace } from './ui/Workspace'
+
+const routes = ['home','dashboard','new','review','privacy'] as const
+type Route = typeof routes[number]
+function currentRoute(): Route {
+  const value=location.hash.slice(1)
+  return routes.find(route=>route===value)??'home'
+}
+function Dashboard({state, example}: {state:Review|null; example:()=>void}) {
+  return <main id="main" className="shell single-page"><div className="eyebrow accent"><span className="line"/> Your workspace</div><div className="dash-heading"><h1 className="page-title">Brief dashboard.</h1><a className="button primary" href="#new"><Plus size={15}/>New brief</a></div><p className="page-intro">Open the project you’re reviewing in this browser tab.</p>
+    {state ? <a href="#review" className="project-card"><span className="paper-icon"><FileText size={22}/></span><div><small>Current project</small><h2>{state.analysis.input.name.trim()||'Untitled project'}</h2><p>{checklist(state).length} launch items · {visibleDecisions(state).filter(d=>d.status!=='confirmed').length} open decisions</p></div><ChevronRight size={18}/></a> :
+    <div className="dashboard-empty"><span className="paper-icon"><ClipboardList size={22}/></span><h2>Your first brief starts here.</h2><p>Bring a client message, or explore a worked pottery workshop request.</p><div className="actions"><a className="button primary" href="#new">Create a brief <ArrowRight size={15}/></a><button className="button secondary" onClick={example}><FlaskConical size={15}/>Open pottery example</button></div></div>}</main>
+}
+function Privacy({clear,reduce,setReduce}: {clear:()=>void;reduce:boolean;setReduce:(s:boolean)=>void}) {
+  return <main id="main" className="shell single-page"><div className="eyebrow accent"><span className="line"/> Settings</div><h1 className="page-title">Privacy & preferences.</h1><div className="privacy-settings">
+    <section><ShieldCheck/><div><h2>Your words stay in this tab.</h2><p>Analysis runs locally in your browser. Requests, client replies and edits live in memory. Reloading the page or clearing the session removes them. Copy anything you want to keep first.</p></div></section>
+    <section><LockKeyhole/><div><h2>Data and permissions</h2><p>The app loads its own static files and fonts. It has no account, analytics, external model or project database. Copy sends the selected output to your device clipboard only when you choose it.</p></div></section>
+    <section><Monitor/><div><h2>Motion</h2><p>System reduced-motion preferences are always respected. You can also reduce motion for this tab.</p><label className="inline-check"><input type="checkbox" checked={reduce} onChange={e=>setReduce(e.target.checked)}/>Reduce motion in this tab</label></div></section>
+    <section><Trash2/><div><h2>Clear session</h2><p>Remove the current input, project review and reply history from this tab.</p><button className="button secondary small" onClick={clear}>Clear session</button></div></section></div></main>
+}
+export default function App(){
+  const [route,setRoute]=useState<Route>(currentRoute)
+  const [draft,setDraft]=useState<ProjectInput>({...emptyProject})
+  const [state,setState]=useState<Review|null>(null)
+  const [confirm,setConfirm]=useState<'example'|'clear'|null>(null)
+  const [reduce,setReduce]=useState(false)
+  const [toast,setToast]=useState('')
+  const [instance,setInstance]=useState(0)
+  const timer=useRef<ReturnType<typeof setTimeout>|null>(null)
+  useEffect(()=>{
+    const navigate=()=>{setRoute(currentRoute());window.scrollTo({top:0,behavior:'instant'})}
+    window.addEventListener('hashchange',navigate)
+    return ()=>{window.removeEventListener('hashchange',navigate);if(timer.current)clearTimeout(timer.current)}
+  },[])
+  useEffect(()=>{document.documentElement.dataset.motion=reduce?'reduce':'system'},[reduce])
+  useEffect(()=>{
+    const names={home:'Project briefs with evidence',dashboard:'Dashboard',new:'New brief',review:'Review workspace',privacy:'Privacy & settings'}
+    document.title='BriefReady · '+names[route]
+    const main=document.getElementById('main')
+    if(main){main.tabIndex=-1;main.focus({preventScroll:true})}
+  },[route])
+  const notify=useCallback((s:string)=>{setToast(s);if(timer.current)clearTimeout(timer.current);timer.current=setTimeout(()=>setToast(''),4000)},[])
+  const update=useCallback((change:(s:Review)=>Review)=>setState(s=>s?change(s):s),[])
+  function completed(a:Analysis){setState(startReview(a));setDraft({...a.input});setInstance(i=>i+1);location.hash='review';notify('Review ready.')}
+  function loadExample(){setConfirm(null);completed(analyse({...pottery}))}
+  function example(){if(state||draft.text||draft.name)setConfirm('example');else loadExample()}
+  const nav=[{route:'dashboard',name:'Dashboard',icon:LayoutDashboard},...(state?[{route:'review',name:'Current brief',icon:BookOpen}]:[]),{route:'privacy',name:'Settings',icon:Settings2}]
+  return <><a className="skip" href="#main" onClick={e=>{e.preventDefault();document.getElementById('main')?.focus()}}>Skip to content</a>
+    <header className="topbar"><div className="shell topbar-inner"><Brand/><nav aria-label="Main navigation">{nav.map(item=><a key={item.route} className="nav-link" aria-label={item.name} aria-current={route===item.route?'page':undefined} href={'#'+item.route}><item.icon size={15}/><span>{item.name}</span></a>)}
+      <a className="button nav-cta" href="#new">New brief <ArrowUpRight size={14}/></a></nav></div></header>
+    {route==='home'?<Landing openExample={example}/>:route==='new'?<Intake input={draft} setInput={setDraft} onDone={completed} hasReview={!!state}/>:route==='privacy'?<Privacy clear={()=>setConfirm('clear')} reduce={reduce} setReduce={setReduce}/>:route==='review'&&state?<Workspace key={instance} state={state} update={update} notify={notify} edit={()=>{setDraft({...state.analysis.input});location.hash='new'}}/>:<Dashboard state={state} example={example}/>}
+    {confirm && <Modal title={confirm==='clear'?'Clear this session?':'Open the pottery example?'} close={()=>setConfirm(null)}><p>This will replace the current input, review and edits in this tab. Copy any work you want to keep.</p><div className="actions"><button className="button secondary" onClick={()=>setConfirm(null)}>Cancel</button><button className="button primary" onClick={()=>{if(confirm==='example')loadExample();else{setState(null);setDraft({...emptyProject});setConfirm(null);location.hash='dashboard';notify('Session cleared.')}}}>{confirm==='clear'?'Clear session':'Open example'}</button></div></Modal>}
+    <div className={'toast '+(toast?'visible':'')} role="status" aria-live="polite" aria-atomic="true">{toast && <><CircleCheck size={16}/>{toast}</>}</div>
+  </>
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "screen": "Landing",
+    "violations": []
+  },
+  {
+    "screen": "Empty dashboard",
+    "violations": []
+  },
+  {
+    "screen": "New brief",
+    "violations": []
+  },
+  {
+    "screen": "Review desktop",
+    "violations": []
+  },
+  {
+    "screen": "Client reply preview",
+    "violations": []
+  },
+  {
+    "screen": "Privacy and settings",
+    "violations": []
+  },
+  {
+    "screen": "Review mobile",
+    "violations": []
+  }
+]

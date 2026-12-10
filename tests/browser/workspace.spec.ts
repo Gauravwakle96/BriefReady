@@ -117,6 +117,22 @@ test('clipboard succeeds and reflects current checklist completion',async({page,
   await button(page,'Copy checklist').click()
   await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain('[x] Display the schedule')
 })
+test('editable client questions copy the reviewed wording and remain linked to the right decision',async({page,context})=>{
+  await context.grantPermissions(['clipboard-read','clipboard-write'])
+  await openExample(page);await questionsView(page)
+  await button(page,'Edit question').first().click()
+  const edited='Should we connect your booking service or build a form?'
+  await page.getByLabel('Question for the client').fill(edited)
+  await button(page,'Save question').click()
+  await expect(page.getByRole('heading',{name:edited})).toBeVisible()
+  await button(page,'Copy questions').click()
+  await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toContain(edited)
+  await button(page,'Record client reply').first().click()
+  await page.getByLabel('Client reply',{exact:true}).fill('Use our existing booking link.')
+  await button(page,'Preview change').click();await button(page,'Apply change').click()
+  await expect(page.getByRole('heading',{name:edited})).toHaveCount(0)
+  await button(page,'Undo').click();await expect(page.getByRole('heading',{name:edited})).toBeVisible()
+})
 test('blank, over-limit and original replacement can recover',async({page})=>{
   await page.goto('./#new');await button(page,'Analyse request').click();await expect(page.getByRole('alert')).toContainText('Paste')
   const input=page.getByLabel('Original client request');await expect(input).toBeFocused()
@@ -130,7 +146,7 @@ test('blank, over-limit and original replacement can recover',async({page})=>{
 test('vague reply stays open and a different topic can resolve',async({page})=>{
   await openExample(page);await previewBooking(page,'We might use a booking link.')
   await expect(page.getByRole('dialog')).toContainText('Decision stays open');await expect(button(page,'Apply change')).toHaveCount(0)
-  await page.keyboard.press('Escape');await page.locator('.question-row').filter({hasText:'What date'}).getByRole('button').click()
+  await page.keyboard.press('Escape');await page.locator('.question-row').filter({hasText:'What date'}).getByRole('button',{name:'Record client reply'}).click()
   await page.getByLabel('Client reply',{exact:true}).fill('Launch on 19 April 2027.')
   await button(page,'Preview change').click();await button(page,'Apply change').click()
   await expect(page.getByRole('heading',{name:/What date/})).toHaveCount(0)

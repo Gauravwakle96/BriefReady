@@ -46,6 +46,6 @@ export function Workspace({ state, update, edit, notify }: { state:Review; updat
       <div className={'workspace-grid show-'+panel} ref={holder}><SourcePanel key={pick} state={state} selected={selected} citation={currentEvidence} edit={edit}/>
         <Findings state={state} update={update} selected={selected} select={select} openReply={d=>setReplyId(d.id)}/>
         <Outputs state={state} update={update} select={(d,c)=>{select(d,c);setPanel('source')}} notify={notify}/></div></>:
-      view==='scope'?<Scope state={state} select={select}/>:view==='questions'?<QuestionList state={state} openReply={d=>setReplyId(d.id)} notify={notify}/>:<HistoryList state={state} update={update} notify={notify}/>}
+      view==='scope'?<Scope state={state} select={select}/>:view==='questions'?<QuestionList state={state} update={update} openReply={d=>setReplyId(d.id)} notify={notify}/>:<HistoryList state={state} update={update} notify={notify}/>}
     {reply && <ReplyStudio state={state} target={reply} update={update} close={()=>setReplyId('')} notify={notice}/>}</main>
 }

@@ -22,6 +22,7 @@ export interface Review {
   decisions: Decision[]
   wording: Record<string, string>
   notes: Record<string, string>
+  questionWording: Record<string, { original: string; text: string }>
   done: Record<string, boolean>
   removed: Record<string, boolean>
   history: Event[]
@@ -30,7 +31,7 @@ export interface Review {
 export function startReview(analysis: Analysis): Review {
   return {
     analysis, sources: [analysis.source], decisions: analysis.decisions,
-    wording: {}, notes: {}, done: {}, removed: {},
+    wording: {}, notes: {}, questionWording: {}, done: {}, removed: {},
     history: [{ seq: 1, type: 'analysis', title: 'Reviewed the original request' }],
   }
 }
@@ -90,6 +91,20 @@ export function editNote(state: Review, section: string, text: string): Review {
   if ((state.notes[section] ?? '') === value) return state
   return { ...state, notes: { ...state.notes, [section]: value },
     history: event(state, { type: 'edit', title: 'Edited note in ' + section }) }
+}
+
+export function editQuestion(state: Review, id: string, original: string, wording: string): Review {
+  const text = wording.trim()
+  if (!text) return state
+  const overrides = { ...state.questionWording }
+  if (text === original) {
+    if (!overrides[id]) return state
+    delete overrides[id]
+  } else {
+    if (overrides[id]?.original === original && overrides[id].text === text) return state
+    overrides[id] = { original, text }
+  }
+  return { ...state, questionWording: overrides, history: event(state, { type: 'edit', title: 'Edited a client question' }) }
 }
 
 export function addManual(state: Review, text: string): Review {

@@ -106,8 +106,8 @@ The app is named **BriefReady** in the current product brief. The checkout is at
 ## 7. Release, demo and submission
 
 - [x] Run clean install, lint, typecheck, Vitest, Playwright and the Vite production build. Record actual results and unresolved failures.
-- [ ] Configure a judge-accessible source repository and HTTPS deployment. Verify the correct GitHub Pages URL and base path. Smoke-test the exact deployed revision in a private browser.
-- [ ] Capture the desktop and mobile flow, exact release commit, public URL and a short demo. Check deployed assets, refresh, controls, clipboard fallback and privacy behaviour.
+- [x] Configure a judge-accessible source repository and HTTPS deployment. Verify the correct GitHub Pages URL and base path. Smoke-test the exact deployed revision in a private browser.
+- [x] Capture the desktop and mobile flow, exact release commit, public URL and a short demo. Check deployed assets, refresh, controls, clipboard fallback and privacy behaviour.
 - [x] **Judge demo.** Load the pottery request, show page/schedule/reservation items, inspect the “No online payments at launch” quote and explain why booking comes first.
 - [x] Paste “Use our existing booking link.” Preview and apply. The reservation line becomes “Add the client’s existing booking link,” with its reply cited. Its URL remains **To be confirmed**. Undo, reapply and copy, then let the judge paste their own request.
 - [ ] **Round 2 package.** Include working app URL, accessible repo, architecture and technology decisions, evidence for each of the three improvements, tests/screenshots, known limitations, dependencies and individual contributions.

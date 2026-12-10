@@ -2,7 +2,7 @@
 
 BriefReady turns one client message into an editable project brief. A freelancer can see which words support the estimate, ask up to three prioritised questions and review a client reply before changing the scope. The app runs in the browser with no account or service fees.
 
-[Website](https://gauravwakle96.github.io/BriefReady/) · [Source repository](https://github.com/Gauravwakle96/BriefReady) · [Technical and judging evidence](docs/RELEASE.md)
+[Website](https://gauravwakle96.github.io/BriefReady/) · [Captioned walkthrough](https://gauravwakle96.github.io/BriefReady/demo/) · [Source repository](https://github.com/Gauravwakle96/BriefReady) · [Technical and judging evidence](docs/RELEASE.md)
 
 ## Run locally
 
@@ -26,7 +26,7 @@ npm run preview
 2. In **Review**, inspect a finding. The source panel highlights its exact occurrence. **Correct finding** changes its reviewed wording, category, status or phase. Reviewer wording is labelled. Use search or the status and scope filters to work through longer requests.
 3. Open **Project output** to edit individual lines and section notes. Launch checklist items support adding, editing, completing, removing and restoring. Removing an item from the checklist keeps its underlying requirement available for review. Copy the brief, checklist and questions separately. The copied brief includes numbered original-request and reply quotes.
 4. **Scope intelligence** groups exclusions, conditional and future work, conflicts, ownership and open decisions. Each group opens the corresponding evidence.
-5. Under **Client questions**, select **Record client reply**. Preview the existing wording, proposed wording, quote and remaining gaps. Apply changes the shared review. Undo is available in the update banner or **History**. A later edit to an affected decision takes precedence.
+5. Under **Client questions**, you can edit the wording before copying. The ranking and reply link stay attached to the underlying decision. Select **Record client reply** and preview the existing wording, proposed wording, quote and remaining gaps. Apply changes the shared review. Undo is available in the update banner or **History**. A later edit to an affected decision takes precedence.
 6. The **Dashboard** reopens this tab’s current review. **Settings** includes reduced motion and a session reset. Copy your output before closing or refreshing.
 
 ## Judge walkthrough · 90 seconds

@@ -1,13 +1,12 @@
 import { useState } from 'react'
-import { ArrowRight, Check, ChevronRight, Clock3, GitBranch, History, MessageSquareText, RotateCcw, ScanLine } from 'lucide-react'
+import { ArrowRight, Check, ChevronRight, Clock3, GitBranch, History, MessageSquareText, Pencil, RotateCcw, ScanLine } from 'lucide-react'
 import { citationText, MAX_REPLY_LENGTH, phaseLabels, statusLabels } from '../domain/model'
 import type { Decision } from '../domain/model'
-import { questions } from '../domain/questions'
 import { applyReply, previewReply } from '../domain/replies'
 import type { ReplyPreview } from '../domain/replies'
-import { canUndo, checkedValue, undoReply, visibleDecisions } from '../domain/review'
+import { canUndo, checkedValue, editQuestion, undoReply, visibleDecisions } from '../domain/review'
 import type { Review } from '../domain/review'
-import { exportQuestions } from '../domain/output'
+import { exportQuestions, reviewedQuestions } from '../domain/output'
 import type { SelectEvidence, Update } from './Findings'
 import { Badge, CopyButton, EmptyState, Modal } from './common'
 
@@ -43,11 +42,20 @@ export function ReplyStudio({ state, target, update, close, notify }: {state:Rev
       {!!preview.patches.length && <button className="button primary" disabled={!!stale||!!preview.manualIds.length&&!choice||preview.conflict&&!agree} onClick={apply}><Check size={15}/>Apply change</button>}</div>}
     </Modal>
 }
-export function QuestionList({state,openReply,notify}: {state:Review;openReply:(d:Decision)=>void;notify:(s:string)=>void}) {
-  const ds=visibleDecisions(state), qs=questions(ds)
+export function QuestionList({state,update,openReply,notify}: {state:Review;update:Update;openReply:(d:Decision)=>void;notify:(s:string)=>void}) {
+  const ds=visibleDecisions(state), qs=reviewedQuestions(state)
+  const [draft,setDraft]=useState<{id:string;original:string;text:string}|null>(null)
+  const duplicate=draft && qs.some(q=>q.id!==draft.id && q.text.trim().toLowerCase()===draft.text.trim().toLowerCase())
   return <section className="wide-panel"><div className="wide-head"><div><div className="eyebrow accent"><MessageSquareText size={14}/> Client follow-up</div><h2>Questions for the client</h2></div><CopyButton label="Copy questions" value={exportQuestions(state)} notify={notify}/></div>
     {!qs.length && <EmptyState title="All reviewed decisions are settled"/>}
-    {qs.map((q,i)=><article className="question-row" key={q.id}><span className="rank">{String(i+1).padStart(2,'0')}</span><div><small>{q.impact}</small><h3>{q.text}</h3><p>{q.reason}</p><button className="text-action" onClick={()=>openReply(ds.find(d=>d.id===q.decisionId)!)}>Record client reply <ArrowRight size={14}/></button></div></article>)}</section>
+    {qs.map((q,i)=><article className="question-row" key={q.id}><span className="rank">{String(i+1).padStart(2,'0')}</span><div><small>{q.impact}{q.edited?' · Reviewer wording':''}</small><h3>{q.text}</h3><p>{q.reason}</p><div className="actions"><button className="text-action" onClick={()=>openReply(ds.find(d=>d.id===q.decisionId)!)}>Record client reply <ArrowRight size={14}/></button><button className="text-action muted" onClick={()=>setDraft({id:q.id,original:q.original,text:q.text})}><Pencil size={12}/>Edit question</button></div></div></article>)}
+    {draft && <Modal title="Edit client question" close={()=>setDraft(null)}><form className="stack-form" onSubmit={e=>{
+      e.preventDefault()
+      if (!draft.text.trim() || duplicate) return
+      update(s=>editQuestion(s,draft.id,draft.original,draft.text));setDraft(null);notify('Client question saved.')
+    }}><label>Question for the client<textarea required value={draft.text} onChange={e=>setDraft({...draft,text:e.target.value})}/></label>
+    {duplicate && <p role="alert" className="error-text">Another open question already uses this wording.</p>}
+    <div className="actions"><button type="button" className="button secondary" onClick={()=>setDraft({...draft,text:draft.original})}>Use suggested wording</button><button className="button primary" disabled={!draft.text.trim()||!!duplicate}>Save question</button></div></form></Modal>}</section>
 }
 export function Scope({state,select}: {state:Review;select:SelectEvidence}) {
   const ds=visibleDecisions(state)

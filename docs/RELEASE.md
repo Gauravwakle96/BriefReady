@@ -45,7 +45,7 @@ React and strict TypeScript implement the UI and contracts. Vite bundles the app
 | --- | --- |
 | Clean install, lint, strict typecheck, Vite production build | Passed with Node 24.14.1. On Windows the first clean install encountered an in-use esbuild executable. Stopping the project preview allowed the clean install to finish. The preview was restarted. |
 | Vitest | 100/100 domain and review-state cases passed. |
-| Playwright and axe | 17/17 production-browser tests on the verified baseline. The accessibility test scans seven screens and states. The first scan found one inappropriate ARIA label on the example step indicator. Adding its graphic role produced zero reported violations on all seven. |
+| Playwright and axe | 18/18 production-browser tests on the local release, including editing client questions. The accessibility test scans seven screens and states. The first scan found one inappropriate ARIA label on the example step indicator. Adding its graphic role produced zero reported violations on all seven. |
 | Dependency audit | Zero reported npm advisories, including development dependencies. npm marks the installed ESLint 9 release as out of support. |
 | Static privacy protection | The production Content Security Policy disables outgoing fetch, XHR and socket connections. The app and its worker load from the hosting origin. The development server uses its own hot-reload connection. |
 
@@ -58,6 +58,10 @@ React and strict TypeScript implement the UI and contracts. Vite bundles the app
 - Verify the exact matching source revision and deployment with the GitHub Actions run for the release. Automated browser checks cover desktop Chrome/Chromium at 390, 768 and 1440 CSS pixels, keyboard navigation and reduced motion. Axe results supplement the browser checks.
 
 [First evaluation](evidence/evaluation-first.json) · [Same-input regression evaluation](evidence/evaluation-regression.json) · [Desktop workspace](evidence/workspace-desktop.png) · [Mobile workspace](evidence/workspace-mobile.png) · [Reply preview](evidence/reply-preview.png)
+
+The judge walkthrough was recorded directly against the public Pages build at revision `689d138`. It uses the real worker, copy control, Apply and Undo, followed by analysis of a fresh request. The recording has 14 English caption cues. Playback metadata reports 93 seconds, including recording setup and final frames. The screen recording predates the optional client-question wording editor. That editor has a separate browser case for edit, copy, reply and Undo.
+
+[Captioned walkthrough](https://gauravwakle96.github.io/BriefReady/demo/) · [Public deployment run for the recorded build](https://github.com/Gauravwakle96/BriefReady/actions/runs/48655147619) · [Accessibility scan](evidence/accessibility.json)
 
 ## Team and material disclosures
 

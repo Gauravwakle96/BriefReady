@@ -73,7 +73,14 @@ export function exportChecklist(state: Review) {
     + (origin(state, d) === 'Reviewer wording' ? ' [reviewer wording]' : '')).join('\n') || 'No confirmed launch deliverables.'
 }
 export function exportQuestions(state: Review) {
-  return questions(visibleDecisions(state)).map((q, i) => (i + 1) + '. ' + q.text).join('\n') || 'No open client questions.'
+  return reviewedQuestions(state).map((q, i) => (i + 1) + '. ' + q.text).join('\n') || 'No open client questions.'
+}
+export function reviewedQuestions(state: Review) {
+  return questions(visibleDecisions(state)).map(q => {
+    const edit = state.questionWording[q.id]
+    const edited = edit?.original === q.text
+    return { ...q, original: q.text, text: edited ? edit.text : q.text, edited }
+  })
 }
 
 export function related(state: Review, d: Decision) {
